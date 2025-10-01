@@ -1,0 +1,152 @@
+﻿@model Project_API.DTO.ArticleDTO
+
+@{
+    ViewData["Title"] = "Details";
+}
+@{
+    var userId = Context.Session.GetInt32("UserId");
+
+    var userRole = Context.Session.GetString("Role");
+
+    var userName = Context.Session.GetString("Username");
+}
+
+<section class="single-post-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-9 post-content" data-aos="fade-up">
+                <!-- ======= Single Post Content ======= -->
+                <div class="single-post">
+                    <div class="post-meta">
+                        @foreach (var cate in Model.Categories)
+
+                        {
+                            <span class="date">@cate.CategoryName</span>
+                        }
+                        <span class="mx-1">&bullet;</span> <span> <p> @Html.DisplayFor(model => model.CreateDate)</p></span>
+                    </div>
+                    <h1 class="mb-5">@Html.DisplayFor(model => model.Title)</h1>
+                    <figure class="my-4">
+                        <img src="@Html.DisplayFor(model => model.Img)" alt="" style="width: 800px;margin-left: 100px;" class="img-fluid">
+                    </figure>
+                    <p>@Html.Raw(Model.Content)</p>
+                </div><!-- End Single Post Content -->
+                @if (userId != null)
+
+                {
+                    if (userId == Model.UserId || userRole.Equals("Admin")) // Check if the logged-in user is the author
+                    {
+                        <div>
+                            <a style="font-size:larger; font-weight:bold" href="@Url.Action("Edit","Articles", new { articleId = Model.ArticleId })">Edit</a> |
+                            <a style="font-size:larger; font-weight:bold" href="@Url.Action("Delete","Articles", new { articleId = Model.ArticleId })">Delete</a> |
+                            <a style="font-size:larger; font-weight:bold" asp-action="Index">Back to List</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <a style="font-size:larger; font-weight:bold" asp-action="Index">Back to List</a>
+                    }
+
+                }
+
+                else
+
+                {
+                    <a style="font-size:larger; font-weight:bold" asp-action="Index">Back to List</a>
+                }
+            </div>
+            <div class="col-md-3">
+                <!-- ======= Sidebar ======= -->
+                <div class="aside-block">
+                    <ul class="nav nav-pills custom-tab-nav mb-4" id="pills-tab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="pills-popular-tab" data-bs-toggle="pill" data-bs-target="#pills-popular" type="button" role="tab" aria-controls="pills-popular" aria-selected="true">Popular</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="pills-trending-tab" data-bs-toggle="pill" data-bs-target="#pills-trending" type="button" role="tab" aria-controls="pills-trending" aria-selected="false">Trending</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="pills-latest-tab" data-bs-toggle="pill" data-bs-target="#pills-latest" type="button" role="tab" aria-controls="pills-latest" aria-selected="false">Latest</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="pills-tabContent">
+                        <!-- Popular -->
+                        <div class="tab-pane fade show active" id="pills-popular" role="tabpanel" aria-labelledby="pills-popular-tab">
+                            <div class="post-entry-1 border-bottom">
+                                <div class="post-meta"><span class="date">Sport</span> <span class="mx-1">&bullet;</span> <span>Jul 5th '22</span></div>
+                                <h2 class="mb-2"><a href="#">How to Avoid Distraction and Stay Focused During Video Calls?</a></h2>
+                                <span class="author mb-3 d-block">Jenny Wilson</span>
+                            </div>
+                            <!-- Additional content omitted for brevity -->
+                        </div> <!-- End Popular -->
+                        <!-- Trending -->
+                        <div class="tab-pane fade" id="pills-trending" role="tabpanel" aria-labelledby="pills-trending-tab">
+                            <div class="post-entry-1 border-bottom">
+                                <div class="post-meta"><span class="date">Lifestyle</span> <span class="mx-1">&bullet;</span> <span>Jul 5th '22</span></div>
+                                <h2 class="mb-2"><a href="#">17 Pictures of Medium Length Hair in Layers That Will Inspire Your New Haircut</a></h2>
+                                <span class="author mb-3 d-block">Jenny Wilson</span>
+                            </div>
+                            <!-- Additional content omitted for brevity -->
+                        </div> <!-- End Trending -->
+                        <!-- Latest -->
+                        <div class="tab-pane fade" id="pills-latest" role="tabpanel" aria-labelledby="pills-latest-tab">
+                            <div class="post-entry-1 border-bottom">
+                                <div class="post-meta"><span class="date">Lifestyle</span> <span class="mx-1">&bullet;</span> <span>Jul 5th '22</span></div>
+                                <h2 class="mb-2"><a href="#">Life Insurance And Pregnancy: A Working Mom’s Guide</a></h2>
+                                <span class="author mb-3 d-block">Jenny Wilson</span>
+                            </div>
+                            <!-- Additional content omitted for brevity -->
+                        </div> <!-- End Latest -->
+                    </div>
+                </div>
+                <div class="aside-block-a">
+                    <h3 class="aside-title">Categories</h3>
+                    <ul class="aside-links list-unstyled">
+                        <li><a href="category.html"><i class="bi bi-chevron-right"></i> Business</a></li>
+                    </ul>
+                </div><!-- End Categories -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    $(document).ready(function () {
+        loadCategories();
+
+        function loadCategories() {
+            $.ajax({
+                url: 'http://localhost:5071/api/Category/GetAllCategory',
+                type: "get",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (result, status, xhr) {
+                    var categoryList = '';
+                    $.each(result, function (index, value) {
+                        categoryList += '<li><a href="#" onclick="getCategoryById(' + value.categoryId + ')">' + value.categoryName + '</a></li>';
+                        });
+                    $('.aside-block-a ul').html(categoryList);
+                    },
+                error: function(xhr, status, error) {
+                    console.log (xhr);
+                    }
+                });
+            }
+        });
+
+    function getCategoryById(categoryId) {
+        $.ajax({
+            url: 'http://localhost:5071/api/Category/GetCategoryById/Id?id=' + categoryId,
+            type: "get",
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (result, status, xhr) {
+                window.location.href = "/Categories/Index";
+                console.log(result);
+                },
+            error: function(xhr, status, error) {
+                console.log (xhr);
+                }
+            });
+        }
+</script>

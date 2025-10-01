@@ -1,0 +1,79 @@
+﻿@model Project_API.Models.User
+
+@{
+    ViewData["Title"] = "Profile Details";
+}
+
+<style>
+    .profile-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Canh giữa theo chiều ngang */
+        text-align: center; /* Canh giữa văn bản */
+    }
+
+    .profile-image {
+        width: 150px; /* Điều chỉnh kích thước ảnh đại diện */
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 20px;
+    }
+
+    .profile-details {
+        margin-bottom: 20px;
+    }
+
+        .profile-details label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+    .profile-actions {
+        display: flex;
+        justify-content: center; /* Canh giữa các nút */
+        gap: 10px; /* Khoảng cách giữa các nút */
+    }
+
+        .profile-actions a {
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+        }
+
+    .btn-primary {
+        background-color: #0d6efd; /* Màu xanh dương */
+    }
+
+    .btn-danger {
+        background-color: #dc3545; /* Màu đỏ */
+    }
+</style>
+
+<section id="profile-details" class="contact mb-5">
+    <div class="container" data-aos="fade-up">
+
+        <h1 style="margin-top: 60px">Profile Details</h1>
+
+        <div class="profile-container">
+            <img src="@Model.Img" alt="User Profile Picture" class="profile-image">
+            <h4>@Model.Username</h4>
+
+            <div class="profile-details">
+                <label for="Email">Email:</label>
+                <p>@Model.Email</p>
+
+                <label for="Description">Description:</label>
+                <p>@Model.Description</p>
+                <p hidden>@Model.Role</p>
+            </div>
+
+            <div class="profile-actions">
+                <a href="@Url.Action("Edit", "Users")" class="btn-primary">Edit</a>
+                @* <a href="@Url.Action("Delete", "Users")" class="btn-danger">Delete Account</a> *@
+            </div>
+        </div>
+
+    </div>
+</section>

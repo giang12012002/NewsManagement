@@ -1,0 +1,68 @@
+﻿@model IEnumerable<Project_API.Models.Article>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<!-- ======= Hero Slider Section ======= -->
+<section id="hero-slider" class="hero-slider">
+    <div class="container-md" data-aos="fade-in">
+        <div class="row">
+            <div class="col-12">
+                <div class="swiper sliderFeaturedPosts">
+                    <div class="swiper-wrapper">
+                        @foreach (var item in Model)
+                        {
+                            <div class="swiper-slide">
+                                <a href="@Url.Action("Details","Articles",new{articleId = @item.ArticleId} )" class="img-bg d-flex align-items-end" style="background-image: url('@item.Img');">
+                                    <div class="img-bg-inner">
+                                        <h2>@Html.DisplayFor(modelItem => item.Title)</h2>
+                                        <p>@Html.Raw(item.Summary)</p>
+                                    </div>
+                                </a>
+                            </div>
+                        }
+                    </div>
+                    <div class="custom-swiper-button-next"><span class="bi-chevron-right"></span></div>
+                    <div class="custom-swiper-button-prev"><span class="bi-chevron-left"></span></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ======= Post Grid Section ======= -->
+<section>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-9" data-aos="fade-up">
+                @foreach (var item in Model)
+                {
+                    <div class="d-md-flex post-entry-2 half">
+                        <a href="@Url.Action("Details","Articles",new{articleId = @item.ArticleId} )" class="me-4 thumbnail">
+                            <img src="@item.Img" alt="" class="img-fluid">
+                        </a>
+                        <div>
+                            <div class="post-meta">
+                                @foreach (var cate in @item.Categories)
+                                {
+                                    <span class="date">@cate.CategoryName</span>
+                                }
+                                <span class="mx-1">&bullet;</span> <span>@Html.DisplayFor(modelItem => item.CreateDate)</span>
+                            </div>
+                            <h3><a href="@Url.Action("Details","Articles",new{articleId = @item.ArticleId} )">@Html.DisplayFor(modelItem => item.Title)</a></h3>
+                            <p>@Html.Raw(item.Summary)</p>
+                            <div class="d-flex align-items-center author">
+                                <div class="photo"><img src="@Html.DisplayFor(modelItem => item.User.Img)" alt="" class="img-fluid"></div>
+                                <div class="name">
+                                    <h3 class="m-0 p-0">@Html.DisplayFor(modelItem => item.User.Username)</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
